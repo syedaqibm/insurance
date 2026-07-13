@@ -46,7 +46,11 @@ US (primary revenue) and India (founder's home market, faster testing, viral con
 
 **Paywall:** free tier shows flag count + total suspicious amount. US: $6.99/wk (3-day trial) or $39.99/yr. India: ₹149 per bill audit (UPI) or ₹499/yr. RevenueCat.
 
-**Built-in marketing engine:** every result screen generates an anonymized shareable card (provider stripped, absurd charge circled). Scan-time consent prompt ("help expose crazy medical bills?") feeds a daily short-form content pipeline (TikTok/Reels/Shorts; India: also Twitter/X outrage genre). Organic content from day one is the growth strategy, not an afterthought.
+**Built-in marketing engine:** every result screen generates an anonymized shareable card (provider stripped, absurd charge circled). Scan-time consent prompt ("help expose crazy medical bills?") feeds a daily short-form content pipeline (TikTok/Reels/Shorts; India: also Twitter/X outrage genre). Organic content from day one is the growth strategy, not an afterthought. Growth is creator-driven, not user-share-driven — daily content production for the first 90 days is a launch commitment, not an option.
+
+**Rage Score™:** every scan produces an instant shareable stat — e.g., "This bill is 11× the Medicare rate — more overpriced than 97% of bills we've scanned." Computed at scan time (benchmark multiple + percentile vs the scan corpus; seeded percentiles from the fixture library until corpus is large enough). Available immediately — no waiting on dispute outcomes — and is the default share-card headline.
+
+**Hall of Shame:** public, anonymized, opt-in feed of the most absurd charges scanned (charge description, amount, benchmark multiple, state/region — provider and patient identifiers stripped). Turns the app into a browsable content destination between billing events and gives creators/press an endless citable source. Moderated queue before anything goes public.
 
 ### Phase 2 — Money-finder agent (months 2–4, gated on Phase 1 metrics; US-only initially)
 
@@ -74,6 +78,7 @@ Connect your insurer → continuous automatic audit. Same brand, upsell on every
 - `claims` (Phase 2) — normalized EOB: service date, provider+NPI, network flag, CPT/HCPCS, billed/allowed/paid/patient-responsibility, adjustment codes, plan year
 - `coverages` — plan metadata: deductible, OOP max, copays (US); riders, room-rent terms, SI (India)
 - `findings` — detector id, country pack, linked scan/claims, estimated recoverable amount + currency, confidence, evidence, status (`new → viewed → disputed → recovered/dismissed`), deadline date
+- `scans` additionally store: rage score (benchmark multiple + corpus percentile), hall-of-shame opt-in flag, anonymized public excerpt (moderation status: `pending → approved/rejected`)
 - `disputes` — generated artifact (letter / script / GRO email / ombudsman letter), sent date, outcome
 
 ## App screens (Phase 1: seven)
@@ -85,6 +90,7 @@ Connect your insurer → continuous automatic audit. Same brand, upsell on every
 5. Finding detail (evidence view; paywall for full detail)
 6. Dispute composer (editable Claude draft; copy/share/PDF; "mark as sent" tracker; India: escalation ladder stages)
 7. Settings (subscriptions, notification prefs, delete-everything button — real deletion)
+8. Hall of Shame (public feed tab; browsable without an account; each entry deep-links to "check your own bill")
 
 ## Compliance & trust guardrails
 
@@ -93,12 +99,14 @@ Connect your insurer → continuous automatic audit. Same brand, upsell on every
 - Every artifact: "generated for your review — not legal or medical advice."
 - India: complaint drafts reference IRDAI regs/policy clauses verbatim; no fee-for-recovery model (subscription/per-scan only) to stay clear of claims-consultancy regulation.
 - Share cards strip provider and patient identifiers; sharing is opt-in at scan time.
+- Hall of Shame entries are anonymized (no provider names, no patient data, region-level location only) and pass a moderation queue before publication; users can retract their entries anytime and retraction deletes the public record.
+- Rage Score copy says "compared to Medicare rates / bills we've scanned" — a statistical comparison, never an accusation of fraud or illegality.
 
 ## Build plan (Phase 1)
 
 - **W1:** Expo skeleton + Supabase + camera flow + Claude vision extraction into `scans`; fixture library (≥20 real US bills/EOBs, ≥10 India bills + settlement letters — founder's own Aditya Birla maternity claim is India test case #1)
-- **W2:** US detector pack + shock screen + findings/detail screens with evidence rendering
-- **W3:** Dispute composer, paywall (RevenueCat), share-card generator, push; TestFlight/Play beta
+- **W2:** US detector pack + shock screen (incl. Rage Score) + findings/detail screens with evidence rendering
+- **W3:** Dispute composer, paywall (RevenueCat), share-card generator, Hall of Shame feed + moderation queue, push; TestFlight/Play beta
 - **W4:** Launch US + content engine live (daily shorts); begin India pack
 - **W5:** India pack + UPI per-scan pricing; India beta
 - **W6–8:** Iterate on conversion; measure Phase 1 gate; open Flexpa conversation
