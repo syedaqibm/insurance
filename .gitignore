@@ -48,3 +48,9 @@ example
 
 # superpowers workspace (skills/plans, not app source)
 .superpowers/
+
+# fixture library (images contain PII)
+fixtures/**/*.jpg
+fixtures/**/*.jpeg
+fixtures/**/*.png
+fixtures/**/*.pdf
