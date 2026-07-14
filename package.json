@@ -2,6 +2,9 @@
   "name": "billshield",
   "main": "expo-router/entry",
   "version": "1.0.0",
+  "engines": {
+    "node": ">=20"
+  },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.111.0",
     "@expo/ui": "~57.0.4",

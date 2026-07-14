@@ -6,6 +6,10 @@ import { setResult } from '../src/app-state/resultStore';
 import { apiUrl } from '../src/lib/api';
 import type { AnalyzeResult, ScanImage } from '../src/server/analyze';
 
+function toSupportedMediaType(mimeType: string | undefined | null): ScanImage['mediaType'] | null {
+  return mimeType === 'image/jpeg' || mimeType === 'image/png' ? mimeType : null;
+}
+
 async function pickImages(useCamera: boolean): Promise<ScanImage[]> {
   const options: ImagePicker.ImagePickerOptions = {
     mediaTypes: ['images'],
@@ -17,9 +21,14 @@ async function pickImages(useCamera: boolean): Promise<ScanImage[]> {
     ? await ImagePicker.launchCameraAsync(options)
     : await ImagePicker.launchImageLibraryAsync(options);
   if (result.canceled) return [];
-  return result.assets
-    .filter((a) => a.base64)
-    .map((a) => ({ base64: a.base64 as string, mediaType: 'image/jpeg' as const }));
+  const images: ScanImage[] = [];
+  for (const asset of result.assets) {
+    if (!asset.base64) continue;
+    const mediaType = toSupportedMediaType(asset.mimeType);
+    if (!mediaType) continue; // unsupported format (e.g. HEIC) — drop from upload
+    images.push({ base64: asset.base64, mediaType });
+  }
+  return images;
 }
 
 export default function Home() {
