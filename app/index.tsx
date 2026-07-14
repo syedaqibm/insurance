@@ -46,9 +46,7 @@ export default function Home() {
       const json = await res.json();
       if (!res.ok) throw new Error(json.error ?? 'Analysis failed');
       setResult(json as AnalyzeResult);
-      // Cast: expo-router's typed routes (app.json experiments.typedRoutes) can only
-      // validate '/results' once Task 13 adds app/results.tsx. Safe to drop then.
-      router.push('/results' as Parameters<typeof router.push>[0]);
+      router.push('/results');
     } catch (e) {
       Alert.alert('Scan failed', e instanceof Error ? e.message : 'Please try again.');
     } finally {
